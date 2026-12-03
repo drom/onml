@@ -66,6 +66,16 @@ console.log(str);
 </text>
 ```
 
+Escaping:
+
+* Text nodes: `<`, `>` and `&` are escaped. `&` that already starts an entity or
+  character reference (`&amp;`, `&lt;`, `&#8594;`, `&#x2192;`) is kept, so
+  pre-escaped input is not double-escaped.
+* Attribute values: as text, plus `"`.
+* Content of `style` and `script` elements is emitted verbatim, except `</`
+  which becomes `<\/` (prevents closing-tag breakout).
+* Attributes with invalid names are dropped; an invalid element name throws `TypeError`.
+
 ### onml.traverse() --- onml.t()
 JSONML object traversal tool. See [test/traverse.js](test/traverse.js) for more details.
 
